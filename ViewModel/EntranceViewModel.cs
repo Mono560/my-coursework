@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Configuration;
 using System.Windows.Input;
 using Электронная_система_центра_ремонта_компьютерной_техники.Data;
 using Электронная_система_центра_ремонта_компьютерной_техники.Mvvm;
@@ -13,22 +12,23 @@ namespace Электронная_система_центра_ремонта_ко
         private string _error = "";
 
         public string Login { get => _login; set => SetProperty(ref _login, value); }
-        public string Password { get => _login; set => SetProperty(ref _password, value); }
-        public string Error { get => _error; set => SetProperty(ref _error, value); }
-
+        public string Password { get => _password; set => SetProperty(ref _password, value); }
+        public string Error { get => _error; private set => SetProperty(ref _error, value); }
 
         public ICommand LoginCommand { get; }
         public ICommand RegisterCommand { get; }
 
-        public event Action<string>? LoginSucceeded;
+        /// <summary>ФИО и роль вошедшего пользователя.</summary>
+        public event Action<string, string>? LoginSucceeded;
         public event Action? RegisterRequested;
 
         public EntranceViewModel()
         {
-            LoginCommand = new RelayCommand(_ => Dologin());
+            LoginCommand = new RelayCommand(_ => DoLogin());
             RegisterCommand = new RelayCommand(_ => RegisterRequested?.Invoke());
         }
-        private void Dologin()
+
+        private void DoLogin()
         {
             Error = "";
             var login = Login.Trim();
@@ -44,7 +44,10 @@ namespace Электронная_система_центра_ремонта_ко
                 Password = "";
                 return;
             }
-            LoginSucceeded?.Invoke(Users.GetFullName(login) ?? login);
+
+            var fullName = Users.GetFullName(login) ?? login;
+            var role = Users.GetRole(login) ?? Roles.Client;
+            LoginSucceeded?.Invoke(fullName, role);
         }
     }
 }

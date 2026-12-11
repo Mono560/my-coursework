@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using Электронная_система_центра_ремонта_компьютерной_техники.Mvvm;
 
 namespace Электронная_система_центра_ремонта_компьютерной_техники
 {
@@ -7,9 +8,21 @@ namespace Электронная_система_центра_ремонта_ко
     /// </summary>
     public partial class MainWindow : Window
     {
-        public MainWindow()
+
+        public MainWindow() : this("Пользователь", "Клиент") { }
+        public MainWindow(string fullName,string role)
         {
             InitializeComponent();
+            
+            var vm = new MainViewModel(fullName, role);
+            DataContext = vm;
+
+            vm.LogoutRequested += () =>
+            {
+                new Entrance().Show();
+                Close();
+            };
         }
+        
     }
 }

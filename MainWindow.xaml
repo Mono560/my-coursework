@@ -5,8 +5,96 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Электронная_система_центра_ремонта_компьютерной_техники"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Центр ремонта" Height="650" Width="1000"
+        MinHeight="500" MinWidth="800"
+        WindowStartupLocation="CenterScreen"
+        Background="#E7EFE8">
 
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+
+        <Border Grid.Column="0" Background="#11793E">
+            <Grid Margin="0,20,0,16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="18,0,18,18">
+                    <TextBlock Text="ЦЕНТР РЕМОНТА"
+                               Foreground="White" FontSize="15" FontWeight="SemiBold"/>
+                    <TextBlock Text="компьютерной техники"
+                               Foreground="#8FB3A0" FontSize="11" Margin="0,2,0,0"/>
+                </StackPanel>
+
+                <Border Grid.Row="1" Margin="18,0,18,16" Padding="10,8"
+                        Background="#12402B" CornerRadius="8">
+                    <StackPanel>
+                        <TextBlock Text="{Binding FullName}"
+                                   Foreground="White" FontSize="13"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding Role}"
+                                   Foreground="#8FB3A0" FontSize="11" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <ItemsControl Grid.Row="2" Margin="10,0"
+                              ItemsSource="{Binding Menu}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Height="34" Margin="0,2"
+                                    Background="Transparent" Foreground="#CFE0D6"
+                                    Command="{Binding DataContext.NavigateCommand,
+                                              RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                    CommandParameter="{Binding}">
+                                <TextBlock Text="{Binding}" TextAlignment="Left" Width="150"/>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Button Grid.Row="3" Content="Выйти"
+                        Margin="18,0" Height="32" Background="#174D33"
+                        Command="{Binding LogoutCommand}"/>
+            </Grid>
+        </Border>
+
+        
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="56"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="White"
+                    BorderBrush="#D5E1D8" BorderThickness="0,0,0,1">
+                <TextBlock Text="{Binding CurrentSection}"
+                           VerticalAlignment="Center" Margin="24,0"
+                           FontSize="17" FontWeight="SemiBold" Foreground="#1B1B1B"/>
+            </Border>
+
+            <ContentControl Grid.Row="1" Content="{Binding CurrentSection}">
+                <ContentControl.ContentTemplate>
+                    <DataTemplate>
+                        <Border Background="White" CornerRadius="10"
+                                Margin="24" Padding="24"
+                               VerticalAlignment="Top">
+                            <StackPanel>
+                                <TextBlock Text="{Binding}" FontSize="16" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ContentControl.ContentTemplate>
+            </ContentControl>
+
+
+
+        </Grid>
     </Grid>
 </Window>

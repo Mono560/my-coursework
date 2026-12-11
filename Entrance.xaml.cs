@@ -39,9 +39,9 @@ namespace Электронная_система_центра_ремонта_ко
                 LoginBox.Focus();
             }
         }
-       private void OpenMain(string fullName)
+        private void OpenMain(string fullName, string role)
         {
-            var main = new MainWindow();
+            var main = new MainWindow(fullName, role);
             main.Show();
             Close();
         }
